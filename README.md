@@ -56,7 +56,7 @@ The repository has two parts:
 
 ## What it does
 
-- **Bubble over any app.** Drag it anywhere, or drop it on the bottom strip to turn it off. It comes back after a reboot.
+- **Bubble over other apps.** Drag it anywhere, or drop it on the bottom strip to turn it off. It comes back after a reboot.
 - **Hands-free listening.** Speech is recognized in Korean. A request is sent after 1.5 seconds of silence. Saying "멈춰" (stop) stops the current job, and "마이크 꺼 / 켜" (mic off / on) pauses and resumes listening.
 - **Typed requests.** Long-press the bubble for a text box.
 - **Fingerprint approval.** When the server asks before a risky step (payment, security, deletion, sending), the app shows a card. Approving signs the exact request with a P-256 key in Android Keystore that only a fingerprint unlocks, so the server can check who approved what.
