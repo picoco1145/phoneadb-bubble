@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">폰adb 말풍선</string>
+    <string name="ime_name">폰adb 글자 넣기(봇 전용)</string>
+</resources>

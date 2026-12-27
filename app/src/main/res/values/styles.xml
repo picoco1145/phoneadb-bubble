@@ -1,0 +1,26 @@
+<resources>
+    <style name="App" parent="android:Theme.DeviceDefault.Light">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#2F5FD0</item>
+    </style>
+    <style name="Home" parent="App">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <style name="Input" parent="android:Theme.DeviceDefault.Light.Dialog.NoActionBar">
+        <item name="android:colorAccent">#2F5FD0</item>
+        <item name="android:windowBackground">@drawable/card</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:backgroundDimAmount">0.15</item>
+    </style>
+    <style name="Clear" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

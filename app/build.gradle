@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+def ks = new Properties()
+def ksFile = rootProject.file('keystore/keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+// 미러 서버의 주소. -PphoneadbServer=https://... 나 ~/.gradle/gradle.properties 로 정한다.
+def server = providers.gradleProperty('phoneadbServer').getOrElse('https://mirror.example.com')
+
+android {
+    namespace 'kr.hc.phoneadb'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'kr.hc.phoneadb'
+        minSdk 29
+        targetSdk 34
+        versionCode 8
+        versionName '0.8'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        app {
+            storeFile rootProject.file('keystore/phoneadb.jks')
+            storePassword ks['storePassword']
+            keyAlias ks['keyAlias']
+            keyPassword ks['keyPassword']
+        }
+    }
+    buildTypes {
+        // 실제로 쓰는 앱. 서명 키를 만들지 않았으면 디버그 키로 서명한다.
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.app : signingConfigs.debug
+            buildConfigField 'String', 'SERVER', "\"${server}\""
+        }
+        // 가짜 서버로 시험하는 앱. 주소와 127.0.0.1 의 http 허용만 다르다.
+        fake {
+            initWith release
+            versionNameSuffix '-fake'
+            buildConfigField 'String', 'SERVER', '"http://127.0.0.1:18790"'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { warningsAsErrors false; abortOnError true }
+}
