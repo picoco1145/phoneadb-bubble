@@ -1,6 +1,45 @@
 # phoneadb-bubble
 
-A floating Android bubble for talking to an AI agent that operates your phone.
+A floating Android bubble for talking to an AI agent that operates your phone. You say what you want in any app, the agent does the taps, and anything risky waits for your fingerprint.
+
+| Bubble over another app | Listening | Risky step: your approval | Result |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/media/1-bubble.png" width="200" alt="The bubble over a list of two alarms"> | <img src="docs/media/2-listening.png" width="200" alt="The bubble turns green and shows the words it heard"> | <img src="docs/media/3-confirm.png" width="200" alt="An approval card with refuse and allow buttons"> | <img src="docs/media/4-result.png" width="200" alt="A result card next to the bubble"> |
+| It stays at the edge of the screen. | "Delete the nine o'clock weekend alarm." | "Allow? Delete. Press 'Delete' on the 9:00 AM screen." | "I deleted the Saturday and Sunday 9 AM alarm. The weekday 8:30 alarm is still there." |
+
+*Demo pictures, not a real agent: they were taken on an Android emulator with made-up alarms and speech. A script tapped the screen and sent the replies through the [fake server](tests/fake_server.py); no Grok or other AI model was involved. The emulator was added to `AllowText.device()` so that it could approve with a simulated fingerprint.*
+
+### When it helps
+
+- Your hands are busy: "Set an alarm for 7 tomorrow morning."
+- You do not know where a setting is: "Make the text on the screen bigger."
+- It takes many taps: "Delete my nine o'clock weekend alarm."
+
+These are examples of requests, not test results. The app understands spoken Korean, so you would say them in Korean.
+
+### How you use it
+
+1. **Tap the bubble.** It turns green and keeps listening.
+2. **Say what you want.** It is sent after 1.5 seconds of silence, and each step shows next to the bubble.
+3. **Approve risky steps with your fingerprint.** Payment, security, deletion and sending wait on a card until you allow or refuse.
+4. **Read the result** on the card next to the bubble.
+
+### How it works
+
+```mermaid
+flowchart TD
+  A["You speak"] --> B["Bubble app"]
+  B --> C["Your server"]
+  C --> D["AI agent"]
+  D --> E{"Risky?"}
+  E -->|No| F["adb taps<br>the phone"]
+  E -->|Yes| G["Your<br>fingerprint"]
+  G -->|Allowed| F
+  F -->|Next step| D
+  D -->|Done| H["Result card"]
+```
+
+## What is in this repository
 
 Tap the bubble once and it keeps listening. Say what you want ("open Chrome and find the news"), and the app sends the text to your own server, where an agent does the work over adb. The included example server uses xAI's Grok as that agent. Progress, questions and answers appear next to the bubble, on top of whatever app you are using.
 
@@ -120,6 +159,15 @@ The fake build uses made-up sound and a fake recognizer for continuous listening
 ## 한국어 요약
 
 휴대폰 화면 위에 뜨는 말풍선으로 AI 에이전트에게 말이나 글로 일을 시키는 안드로이드 앱입니다. 한 번 누르면 계속 듣고, 진행 상황과 답을 말풍선 옆에 보여 줍니다. 결제나 삭제처럼 위험한 일은 확인 카드를 띄우고, 지문으로 허용해야 진행합니다.
+
+사용하는 순서는 다음과 같습니다.
+
+1. 말풍선을 누릅니다. 초록색으로 바뀌고 계속 듣습니다.
+2. 시킬 일을 말합니다. 1.5초 동안 말이 없으면 보내고, 진행 상황을 말풍선 옆에 보여 줍니다.
+3. 결제, 보안, 삭제, 보내기처럼 위험한 일은 확인 카드를 보고 지문으로 허용합니다.
+4. 말풍선 옆에 뜨는 카드에서 결과를 봅니다.
+
+맨 위의 화면은 안드로이드 가상 폰에서 지어낸 알람과 말로 찍은 시연용입니다. 화면 조작과 답은 정해 둔 대본이 가짜 서버로 보낸 것이며, Grok이나 다른 AI가 한 것이 아닙니다.
 
 이 저장소에는 안드로이드 앱과, xAI의 Grok으로 폰을 조작하는 예제 서버(`server/`)가 있습니다. 자기 API 열쇠를 `XAI_API_KEY`에, 폰 이름을 `DEVICE`에 넣고 `python3 server/grok_server.py`로 켭니다. **폰 화면의 글이 xAI로 전송되므로** 남에게 보이면 안 되는 화면에서는 쓰지 마십시오. 예제 서버는 가짜 xAI와 가짜 adb로만 시험했고, 실제 Grok과 실제 폰으로는 아직 시험하지 않았습니다.
 
