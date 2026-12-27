@@ -1,6 +1,6 @@
 # phoneadb-bubble
 
-A floating Android bubble for talking to an AI agent that operates your phone. You say what you want in any app, the agent does the taps, and anything risky waits for your fingerprint.
+A floating Android bubble for talking to an AI agent that operates your phone. You say what you want while using another app, the agent does the taps, and anything risky waits for your fingerprint.
 
 | Bubble over another app | Listening | Risky step: your approval | Result |
 |:---:|:---:|:---:|:---:|
@@ -41,7 +41,7 @@ flowchart TD
 
 ## What is in this repository
 
-Tap the bubble once and it keeps listening. Say what you want ("open Chrome and find the news"), and the app sends the text to your own server, where an agent does the work over adb. The included example server uses xAI's Grok as that agent. Progress, questions and answers appear next to the bubble, on top of whatever app you are using.
+Tap the bubble once and it keeps listening. Say what you want ("open Chrome and find the news"), and the app sends the text to your own server, where an agent does the work over adb. The included example server uses xAI's Grok as that agent. Progress, questions and answers appear next to the bubble, on top of the app you are using. Some screens can hide the bubble: in our emulator it did not show over the Files app, and we have not found out why.
 
 The repository has two parts:
 
@@ -158,7 +158,7 @@ The fake build uses made-up sound and a fake recognizer for continuous listening
 
 ## 한국어 요약
 
-휴대폰 화면 위에 뜨는 말풍선으로 AI 에이전트에게 말이나 글로 일을 시키는 안드로이드 앱입니다. 한 번 누르면 계속 듣고, 진행 상황과 답을 말풍선 옆에 보여 줍니다. 결제나 삭제처럼 위험한 일은 확인 카드를 띄우고, 지문으로 허용해야 진행합니다.
+휴대폰 화면 위에 뜨는 말풍선으로 AI 에이전트에게 말이나 글로 일을 시키는 안드로이드 앱입니다. 한 번 누르면 계속 듣고, 진행 상황과 답을 말풍선 옆에 보여 줍니다. 결제나 삭제처럼 위험한 일은 확인 카드를 띄우고, 지문으로 허용해야 진행합니다. 말풍선이 보이지 않는 화면도 있습니다. 가상 폰의 Files 앱에서는 나타나지 않았고, 까닭은 아직 찾지 못했습니다.
 
 사용하는 순서는 다음과 같습니다.
 
