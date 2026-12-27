@@ -113,6 +113,10 @@ The fake build uses made-up sound and a fake recognizer for continuous listening
 
 [tests/fake_server.py](tests/fake_server.py) is a small example of the exact format, and [server/grok_server.py](server/grok_server.py) is one that does the work.
 
+## License
+
+[Apache License 2.0](LICENSE).
+
 ## 한국어 요약
 
 휴대폰 화면 위에 뜨는 말풍선으로 AI 에이전트에게 말이나 글로 일을 시키는 안드로이드 앱입니다. 한 번 누르면 계속 듣고, 진행 상황과 답을 말풍선 옆에 보여 줍니다. 결제나 삭제처럼 위험한 일은 확인 카드를 띄우고, 지문으로 허용해야 진행합니다.
